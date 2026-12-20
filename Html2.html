@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earnly - Making Money Platform</title>
+  <meta name="description" content="Earnly rewards and wallet dashboard">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Earnly home">
+      <span class="brand-mark">₦</span>
+      <span>Earnly</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="home">
+        <span class="nav-icon">▦</span><span>Home</span>
+      </button>
+      <button class="nav-item" data-view="tasks">
+        <span class="nav-icon">✓</span><span>Earn Tasks</span>
+      </button>
+      <button class="nav-item" data-view="wallet">
+        <span class="nav-icon">▣</span><span>Wallet</span>
+      </button>
+      <button class="nav-item" data-view="investments">
+        <span class="nav-icon">◆</span><span>Investments</span>
+      </button>
+      <button class="nav-item" data-view="referrals">
+        <span class="nav-icon">♧</span><span>Referrals</span>
+      </button>
+      <button class="nav-item" id="telegramNav" type="button">
+        <span class="nav-icon">✈</span><span>Telegram</span>
+      </button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-view="settings">
+        <span class="nav-icon">⚙</span><span>Settings</span>
+      </button>
+      <div class="profile">
+        <span class="avatar">JD</span>
+        <div><strong>Jordan Doe</strong><small>Member</small></div>
+        <button class="profile-menu" aria-label="Profile menu">•••</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Home</h1>
+        <p id="pageSubtitle">Welcome back, Jordan</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" aria-label="Notifications">♢</button>
+      </div>
+    </header>
+
+    <section class="content" id="homeView">
+      <div class="stats-grid">
+        <article class="card balance-card">
+          <div class="card-heading">
+            <span>Available Balance</span>
+            <button class="dots" aria-label="Balance options">•••</button>
+          </div>
+          <strong class="balance" id="balance">₦284.50</strong>
+          <div class="change-row"><strong>+12.5%</strong><span>from last month</span></div>
+          <div class="balance-actions">
+            <button class="balance-deposit" type="button" data-action="deposit"><span>↑</span> Deposit</button>
+            <button class="balance-withdraw" type="button" data-action="withdraw"><span>↓</span> Withdraw</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="investment-preview">
+        <div class="panel-heading"><div><h2>Investment Plans</h2><p>Choose a demo investment package</p></div><button class="text-button" data-view-link="investments">View all</button></div>
+        <div class="investment-grid" id="homeInvestments"></div>
+      </div>
+
+      <div class="telegram-referral-card home-telegram-card">
+        <span class="telegram-icon">✈</span>
+        <div><strong>Join our Telegram</strong><span>Get updates, support, and announcements</span></div>
+        <button type="button" id="homeJoinTelegram">Open Telegram</button>
+      </div>
+
+      <div class="bottom-categories">
+        <div class="category-tabs" role="tablist" aria-label="Sections">
+          <button class="category-tab active" type="button" data-bottom-category="home" role="tab" aria-selected="true">Home</button>
+          <button class="category-tab" type="button" data-bottom-category="team" role="tab" aria-selected="false">Referrals</button>
+          <button class="category-tab" type="button" data-bottom-category="me" role="tab" aria-selected="false">Me</button>
+        </div>
+        <div class="category-content">
+          <div class="category-pane active" data-bottom-pane="home">
+            <strong>Home</strong>
+            <span>Daily rewards and personal tasks</span>
+          </div>
+          <div class="category-pane" data-bottom-pane="team">
+            <div class="referral-panel">
+              <div class="referral-panel-heading">
+                <div><strong>Referrals</strong><span>Invite friends and earn rewards</span></div>
+                <strong class="referral-total">₦0.00</strong>
+              </div>
+              <div class="referral-code-panel">
+                <div><small>Your referral code</small><strong id="bottomReferralCode">EARNLY-JD24</strong></div>
+                <button type="button" id="copyBottomReferral">Copy</button>
+              </div>
+              <div class="referral-stats">
+                <div><strong id="referralCount">0</strong><span>Total referrals</span></div>
+                <div><strong>0</strong><span>Active referrals</span></div>
+                <div><strong>₦0.00</strong><span>Referral earnings</span></div>
+              </div>
+              <div class="referral-list" id="bottomReferralList">
+                <div class="me-empty">No referrals yet. Share your code to invite friends.</div>
+              </div>
+            </div>
+          </div>
+          <div class="category-pane" data-bottom-pane="me">
+            <strong>Me</strong>
+            <span>Your profile activity and earnings</span>
+            <div class="me-history">
+              <div class="me-history-tabs" role="tablist" aria-label="Me history">
+                <button class="me-history-tab active" type="button" data-history="deposit" role="tab" aria-selected="true">Deposit History</button>
+                <button class="me-history-tab" type="button" data-history="withdrawal" role="tab" aria-selected="false">Withdraw History</button>
+                <button class="me-history-tab" type="button" data-history="earnings" role="tab" aria-selected="false">Earnings</button>
+              </div>
+              <div class="me-history-list" id="meHistoryList"></div>
+            </div>
+              <div class="bank-account-section">
+                <div class="bank-account-heading">
+                  <div><strong>Bank Account</strong><span>Used for withdrawals</span></div>
+                  <button type="button" id="toggleBankForm">Add account</button>
+                </div>
+                <div class="saved-bank-account" id="savedBankAccount"></div>
+                <form class="bank-account-form hidden" id="bankAccountForm">
+                  <label>Account name<input id="bankAccountName" type="text" placeholder="Enter account name" required></label>
+                  <label>Bank name
+                    <select id="bankName" required>
+                      <option value="">Select bank</option>
+                      <option>Access Bank</option>
+                      <option>Fidelity Bank</option>
+                      <option>First Bank</option>
+                      <option>GTBank</option>
+                      <option>UBA</option>
+                      <option>Zenith Bank</option>
+                    </select>
+                  </label>
+                  <label>Account number<input id="bankAccountNumber" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit account number" required></label>
+                  <button type="submit">Save bank account</button>
+                </form>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content hidden view-panel" id="investmentsView">
+      <div class="panel-heading"><div><h2>Investments</h2><p>Demo investment packages</p></div></div>
+      <div class="investment-grid" id="investmentPlans"></div>
+      <article class="card investments-note"><strong>Demo platform</strong><p>These packages are for interface demonstration only. No real investment or profit is guaranteed.</p></article>
+    </section>
+
+    <section class="content hidden view-panel" id="walletView">
+      <div class="panel-heading"><div><h2>Wallet</h2><p>Manage your balance</p></div><button class="primary-button" data-action="deposit">+ Deposit</button></div>
+      <div class="wallet-grid">
+        <article class="card wallet-balance"><span>Available balance</span><strong id="walletBalance">₦284.50</strong><button data-action="withdraw">Withdraw funds</button></article>
+        <article class="card transaction-card"><h2>Recent activity</h2><div id="transactionList"></div></article>
+      </div>
+    </section>
+
+    <section class="content hidden view-panel" id="tasksView">
+      <div class="panel-heading"><div><h2>Earn Tasks</h2><p>Choose a task and complete it</p></div></div>
+      <div class="task-list expanded" id="allTasks"></div>
+    </section>
+
+    <section class="content hidden view-panel" id="referralsView">
+      <article class="card referral-card"><span class="referral-icon">♧</span><h2>Invite friends</h2><p>Earn ₦10 for each friend who joins and completes their first task.</p><div class="referral-code"><strong id="referralCode">EARNLY-JD24</strong><button id="copyCode">Copy code</button></div></article>
+    </section>
+
+    <section class="content hidden view-panel" id="settingsView">
+      <article class="card settings-card"><h2>Settings</h2><label><span>Email notifications</span><input type="checkbox" checked></label><label><span>Weekly earnings report</span><input type="checkbox" checked></label></article>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div><small id="modalEyebrow">ADD MONEY</small><h2 id="modalTitle">Make a deposit</h2></div>
+      <button id="closeModal" aria-label="Close modal">×</button>
+    </div>
+    <form id="moneyForm">
+      <label for="amount">Amount</label>
+      <div class="amount-field"><span>₦</span><input id="amount" type="number" min="1" step="0.01" placeholder="0.00" required><b>NGN</b></div>
+      <div class="quick-amounts">
+        <button type="button" data-amount="2500">₦2,500</button>
+        <button type="button" data-amount="5000">₦5,000</button>
+        <button type="button" data-amount="10000">₦10,000</button>
+      </div>
+      <div class="withdraw-bank-section" id="withdrawBankSection">
+        <label for="withdrawBank">Withdraw to</label>
+        <select id="withdrawBank">
+          <option value="">Select Nigerian bank account</option>
+        </select>
+        <button type="button" class="add-bank-link" id="openMeBankAccount">Add bank account</button>
+      </div>
+      <p class="demo-note">Demo only — no real money is moved.</p>
+      <button class="submit-button" id="submitButton" type="submit">Confirm deposit</button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast"><span>✓</span><div><b id="toastTitle">Deposit complete</b><small id="toastMessage">Your demo balance was updated.</small></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
